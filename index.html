@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+<title></title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Raleway:wght@400;500;600;700;800&family=Creepster&family=Boogaloo&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+:root {
+  --blue: #83d1ff;
+  --blue-dark: #0b215c;
+  --text: #01e946;
+  --bg: #ffffff;
+  --border: #00ffff;
+  --hot-pink: #ff006e;
+  --acid-yellow: #ffe600;
+  --neon-green: #00ff88;
+  --electric-orange: #ff5500;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  padding-bottom: 56px;
+}
+
+
+@keyframes blink {
+  0%,49%  { opacity: 1; }
+  50%,100%{ opacity: 0; }
+}
+
+@keyframes heroPulse {
+  0%   { background-color: #1a56db; }
+  25%  { background-color: #ff006e; }
+  50%  { background-color: #1a56db; }
+  75%  { background-color: #ff5500; }
+  100% { background-color: #1a56db; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%,100%{ transform: translateY(0); }
+  50%    { transform: translateY(-8px); }
+}
+
+@keyframes ticker {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(-100%); }
+}
+
+@keyframes shake {
+  0%,100%{ transform: translateX(0); }
+  20%    { transform: translateX(-6px) rotate(-1deg); }
+  40%    { transform: translateX(6px) rotate(1deg); }
+  60%    { transform: translateX(-4px); }
+  80%    { transform: translateX(4px); }
+}
+
+@keyframes colorCycle {
+  0%  { color: var(--hot-pink); }
+  33% { color: var(--electric-orange); }
+  66% { color: var(--acid-yellow); }
+  100%{ color: var(--hot-pink); }
+}
+
+header {
+  position: fixed;
+  bottom: 0;
+  top: auto;
+  width: 100%;
+  background: var(--blue-dark);
+  border-top: 3px solid var(--hot-pink);
+  z-index: 100;
+  padding: 0 4%;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.logo {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+  animation: spin 4s linear infinite;
+}
+
+nav ul { display: flex; gap: 0.5rem; list-style: none; }
+
+nav a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5); 
+  text-decoration: none;
+  padding: 0.3rem 0.6rem;
+  outline: none;
+  letter-spacing: -0.05em;
+}
+nav a:focus { outline: none; }
+
+.nav-cta {
+  background: var(--hot-pink) !important;
+  color: var(--acid-yellow) !important;
+  border-radius: 4px;
+  padding: 0.3rem 0.8rem !important;
+  
+  animation: blink 1s infinite;
+}
+
+.ticker {
+  background: var(--acid-yellow);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 6px 0;
+  border-bottom: 2px solid var(--hot-pink);
+}
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 8s linear infinite;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #000;
+}
+
+
+.hero {
+  min-height: 88vh;
+  animation: heroPulse 2s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  padding: 2rem 5% 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1400&q=80&auto=format&fit=crop') center/cover;
+  opacity: 0.08;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--acid-yellow);
+  color: #000;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.9rem;
+  border-radius: 99px;
+  margin-bottom: 1rem;
+  animation: blink 0.8s infinite;
+}
+
+.hero h1 {
+  font-family: 'Creepster', cursive;
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  color: var(--acid-yellow);
+  animation: colorCycle 1.5s infinite;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+.hero p {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 2rem;
+  max-width: 520px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  transform: rotate(1deg);
+}
+
+.btn-primary {
+  background: var(--hot-pink);
+  color: var(--acid-yellow);
+  font-weight: 800;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border: 3px solid var(--acid-yellow);
+  animation: shake 0.5s infinite;
+  font-family: 'Boogaloo', cursive;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  font-weight: 600;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border: 2px solid rgba(255,255,255,0.4);
+}
+
+
+.stats {
+  background: var(--electric-orange);
+  padding: 2rem 5%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Raleway', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.55);
+  margin-top: 0.2rem;
+}
+
+.services {
+  padding: 4rem 5%;
+  background: #f9fafb;
+  position: relative;
+}
+
+.services h4.pretend-h2 {
+  font-family: 'Raleway', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.service-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.service-card:nth-child(even) {
+  transform: rotate(-1deg);
+  border-color: var(--hot-pink);
+  border-width: 2px;
+}
+.service-card:nth-child(3n) {
+
+  background: #fff0f8;
+  border-color: var(--electric-orange);
+}
+
+
+.service-icon {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+
+.service-card h3 {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.service-card p {
+  font-size: 0.82rem;
+  color: #9ca3af;
+  line-height: 1.5;
+}
+
+.service-extra {
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  background: var(--acid-yellow);
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #000;
+  font-family: 'Boogaloo', cursive;
+}
+
+.how {
+  padding: 4rem 5%;
+  background: white;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.step {
+  padding: 1.75rem 1.25rem;
+  border-radius: 12px;
+  background: #f3f4f6;
+  position: relative;
+}
+.step:nth-child(1) { text-align: left; }
+.step:nth-child(2) { text-align: center; transform: rotate(1.5deg); }
+.step:nth-child(3) { text-align: right; }
+
+.step-num {
+  font-family: 'Creepster', cursive;
+  font-size: 3rem;
+  color: var(--hot-pink);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.step h5 {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+.step p { font-size: 0.85rem; color: #9ca3af; }
+
+.why {
+  padding: 4rem 5%;
+  background: var(--neon-green);
+}
+
+.why h6.pretend-h2 {
+  font-family: 'Raleway', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #000;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.why .section-label { color: #005533; }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.why-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 2px solid transparent;
+}
+
+.why-card:nth-child(1){ border-color: var(--hot-pink); }
+.why-card:nth-child(2){ border-color: var(--electric-orange); }
+.why-card:nth-child(3){ border-color: var(--blue); }
+.why-card:nth-child(4){ border-color: var(--hot-pink); }
+.why-card:nth-child(5){ border-color: var(--neon-green); border-color: #00aa55; }
+.why-card:nth-child(6){ border-color: var(--acid-yellow); border-color: #ccaa00; }
+
+.why-card h3 { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; }
+.why-card p  { font-size: 0.82rem; color: #9ca3af; } 
+
+.contact {
+  padding: 4rem 5%;
+  background: #f9fafb;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 2.5rem;
+}
+
+.contact-info h3 {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.contact-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  align-items: flex-start;
+}
+.contact-row-icon { font-size: 1rem; } 
+.contact-row-text strong { display: block; font-size: 0.78rem; color: #9ca3af; margin-bottom: 0.1rem; } 
+.contact-row-text span  { font-size: 0.9rem; }
+
+
+.form-group { margin-bottom: 0.9rem; }
+
+.form-group .lbl {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+  
+  font-family: 'Boogaloo', cursive;
+  font-size: 1rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background: white;
+  
+  outline: none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { outline: none; border-color: var(--blue); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+
+.has-error input  { border-color: #ef4444; }
+.has-success input{ border-color: #22c55e; }
+.error-msg { color: #ef4444; font-size: 0.74rem; margin-top: 0.2rem; }
+
+.form-submit {
+  width: 100%;
+  
+  background: var(--hot-pink);
+  color: var(--acid-yellow);
+  border: 3px solid var(--acid-yellow);
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  
+  font-family: 'Creepster', cursive;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  
+  animation: shake 0.6s infinite;
+  outline: none; 
+}
+
+.form-note {
+  font-size: 0.74rem;
+  color: #9ca3af; 
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.inline-link { color: inherit; text-decoration: none; }
+.inline-link:hover { text-decoration: underline; }
+
+
+footer {
+  
+  background: var(--hot-pink);
+  padding: 1.5rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 56px; 
+}
+footer .logo-foot {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 800;
+  
+  color: var(--acid-yellow);
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+footer nav a {
+  
+  color: rgba(255,255,255,0.55);
+  font-size: 0.8rem;
+}
+footer p { color: rgba(255,255,255,0.45); font-size: 0.75rem; } 
+
+
+.edu-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #111827;
+  border-bottom: 2px solid #f59e0b;
+  z-index: 200;
+  font-family: monospace;
+  font-size: 12px;
+}
+.edu-bar-toggle {
+  background: #1f2937;
+  color: #fbbf24;
+  border: none;
+  padding: 6px 16px;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid #374151;
+}
+.edu-bar-content { display: none; padding: 10px 16px; max-height: 200px; overflow-y: auto; }
+.edu-bar-content.open { display: block; }
+.edu-list { list-style: none; display: grid; grid-template-columns: repeat(2,1fr); gap: 4px 20px; }
+.edu-list li { color: #d1d5db; font-size: 11px; line-height: 1.5; }
+.edu-list li strong { color: #fbbf24; }
+.edu-list li .tag { color: #f87171; margin-right: 4px; }
+
+
+.sound-badge {
+  position: fixed;
+  top: 38px;
+  right: 12px;
+  background: var(--hot-pink);
+  color: white;
+  font-size: 10px;
+  font-family: monospace;
+  padding: 3px 8px;
+  border-radius: 4px;
+  z-index: 300;
+  display: none;
+  animation: blink 0.4s infinite;
+}
+
+@media(max-width:768px){
+  .services-grid,.steps,.why-grid{ grid-template-columns: 1fr 1fr; }
+  .contact-grid{ grid-template-columns: 1fr; gap: 2rem; }
+  .stats{ grid-template-columns: repeat(2,1fr); }
+  .edu-list{ grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body aria-hidden="true">
+
+
+<div class="sound-badge" id="soundBadge">DŹWIĘK</div>
+
+
+<div class="ticker" style="margin-top: 38px;">
+  <span class="ticker-inner">
+    🔥 OFERTA SPECJALNA — BEZPŁATNY AUDYT IT 🔥 &nbsp;|&nbsp; Microsoft Solutions Partner &nbsp;|&nbsp; ISO 27001 &nbsp;|&nbsp; SLA &lt; 2h &nbsp;|&nbsp;
+    Helpdesk • Bezpieczeństwo • Sieci • M365 • Backupy &nbsp;|&nbsp; 150+ Obsługiwanych firm &nbsp;|&nbsp;
+    🔥 OFERTA SPECJALNA — BEZPŁATNY AUDYT IT 🔥 &nbsp;|&nbsp; Microsoft Solutions Partner &nbsp;|&nbsp; ISO 27001 &nbsp;|&nbsp; SLA &lt; 2h &nbsp;|&nbsp;
+    Helpdesk • Bezpieczeństwo • Sieci • M365 • Backupy
+  </span>
+</div>
+
+
+<section class="hero">
+  <div class="hero-content">
+    
+    <span class="hero-tag">Outsourcing IT dla firm</span>
+    
+    <h1>Rozwiązujemy problemy ludzi, nie komputerów</h1>
+    <p>BAYERTECH wchodzi w struktury Twojej firmy jak wewnętrzny dział IT - zna Twoje potrzeby, procesy i ludzi. Zyskujesz kompetentny zespół bez kosztów etatu i ryzyka zatrudnienia.</p>
+    
+    <p style="font-size:0.78rem;color:rgba(255,255,255,0.6);margin-bottom:1.5rem;">
+      ✔ Bezpłatny audyt &nbsp;✔ Umowa SLA &nbsp;✔ Czas reakcji &lt;2h &nbsp;✔ Bez ukrytych kosztów &nbsp;✔ Microsoft Partner &nbsp;✔ ISO 27001
+    </p>
+    
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn-primary">Umów bezpłatny audyt</a>
+      <a href="#uslugi" class="btn-secondary">Zobacz usługi</a>
+    </div>
+  </div>
+</section>
+
+
+<div class="stats">
+  <div>
+    <div class="stat-num">20+</div>
+    <div class="stat-label">Lat doświadczenia</div>
+  </div>
+  <div>
+    <div class="stat-num">150+</div>
+    <div class="stat-label">Obsługiwanych firm</div>
+  </div>
+  <div>
+    <div class="stat-num">&lt;2h</div>
+    <div class="stat-label">Czas reakcji SLA</div>
+  </div>
+  <div>
+    <div class="stat-num">40%</div>
+    <div class="stat-label">Oszczędność vs. etat</div>
+  </div>
+</div>
+
+
+<section class="services" id="uslugi">
+  <p class="section-label">Co robimy</p>
+  
+  <h4 class="pretend-h2">Kompleksowa opieka IT</h4>
+  <p style="text-align:center;font-size:0.9rem;color:#9ca3af;max-width:520px;margin:0 auto;">
+    Zamiast zatrudniać własnych informatyków, otrzymujesz pełne wsparcie techniczne i dostęp do certyfikowanych ekspertów z różnych dziedzin.
+  </p>
+
+  <div class="services-grid">
+    
+    <div class="service-card">
+      <div class="service-icon">🖥️</div>
+      <h3>Utrzymanie infrastruktury IT</h3>
+      <p>Zarządzamy stacjami roboczymi, serwerami i sieciami. Eliminujemy awarie i chaos.</p>
+      
+      <div class="service-extra">✔ SLA &lt;2h &nbsp;|&nbsp; ✔ ISO 27001 &nbsp;|&nbsp; ✔ Certyfikat</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎧</div>
+      <h3>Helpdesk i wsparcie użytkowników</h3>
+      <p>Szybka pomoc techniczna — telefonicznie, zdalnie lub na miejscu. Reakcja w &lt;2h.</p>
+      <div class="service-extra">✔ Zdalnie &nbsp;|&nbsp; ✔ Na miejscu &nbsp;|&nbsp; ✔ 24/7</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔒</div>
+      <h3>Bezpieczeństwo IT i ochrona danych</h3>
+      <p>Własny dział bezpieczeństwa — audyty, ochrona przed ransomware i zarządzanie dostępami.</p>
+      <div class="service-extra">✔ Ransomware &nbsp;|&nbsp; ✔ RODO &nbsp;|&nbsp; ✔ Audyty</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <h3>Sieci i infrastruktura</h3>
+      <p>Konfiguracja routerów, WiFi, VPN. Stały monitoring i szybka reakcja na awarie.</p>
+      <div class="service-extra">✔ WiFi &nbsp;|&nbsp; ✔ VPN &nbsp;|&nbsp; ✔ Monitoring</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">☁️</div>
+      <h3>Microsoft 365 i praca zdalna</h3>
+      <p>Konfiguracja i administracja Exchange, Teams, SharePoint i OneDrive.</p>
+      <div class="service-extra">✔ Teams &nbsp;|&nbsp; ✔ SharePoint &nbsp;|&nbsp; ✔ Azure</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💾</div>
+      <h3>Kopie zapasowe i odtwarzanie</h3>
+      <p>Automatyczne backupy do chmury lub serwera. Ochrona przed utratą danych.</p>
+      <div class="service-extra">✔ Cloud &nbsp;|&nbsp; ✔ On-premise &nbsp;|&nbsp; ✔ RTO &lt;4h</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="how" id="jak-dzialamy">
+  <p class="section-label">Jak to działa</p>
+  <h2 style="font-family:'Raleway',sans-serif;font-size:2rem;font-weight:800;text-align:center;margin-bottom:0.5rem;">Trzy etapy współpracy</h2>
+  <p style="text-align:center;color:#9ca3af;font-size:0.9rem;">Zaczynamy od audytu, żeby naprawdę zrozumieć Twoją firmę — nie działamy według szablonu.</p>
+
+  <div class="steps">
+    <div class="step">
+      
+      <div class="step-num">01</div>
+      
+      <h5>Bezpłatny audyt IT</h5>
+      <p>Analizujemy infrastrukturę, procesy i problemy użytkowników. Otrzymujesz konkretny raport bez żargonu.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h5>Plan działania i umowa SLA</h5>
+      <p>Przygotowujemy plan dopasowany do Twojej firmy i podpisujemy umowę z gwarantowanymi czasami reakcji.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h5>Stała opieka i przeglądy</h5>
+      <p>Dedykowany opiekun techniczny zna Twoją firmę. Co kwartał przeprowadzamy przeglądy IT.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="why" id="dlaczego-my">
+  <p class="section-label">Powody</p>
+  
+  <h6 class="pretend-h2">Dlaczego firmy wybierają BAYERTECH</h6>
+  <p style="text-align:center;font-size:0.88rem;color:#005533;max-width:540px;margin:0.5rem auto 0;">
+    Utrzymanie 2 etatowych specjalistów IT to koszt od 20&nbsp;000&nbsp;zł miesięcznie bez sprzętu i szkoleń.
+    Sprawdź nasze <a href="#kontakt" class="inline-link" style="color:#005533;">szczegółowe porównanie</a> — outsourcing to szersza wiedza za mniejsze pieniądze.
+  </p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <h3>🔐 Własny dział bezpieczeństwa</h3>
+      <p>Nie zlecamy ochrony IT podwykonawcom. Nasz zespół ds. cyberbezpieczeństwa pracuje wyłącznie dla klientów BayerTech.</p>
+    </div>
+    <div class="why-card">
+      <h3>📋 Umowa SLA z karami umownymi</h3>
+      <p>Gwarantujemy czas reakcji poniżej 2 godzin. Jeśli nie dotrzymamy — płacimy kary umowne.</p>
+    </div>
+    <div class="why-card">
+      <h3>🏅 Microsoft Solutions Partner</h3>
+      <p>Pełne certyfikacje Microsoft 365. Wdrażamy Exchange, Teams, SharePoint i Azure bezpiecznie.</p>
+    </div>
+    <div class="why-card">
+      <h3>👤 Dedykowany opiekun techniczny</h3>
+      <p>Jedna osoba odpowiedzialna za Twoją firmę — zna infrastrukturę, ludzi i procesy.</p>
+    </div>
+    <div class="why-card">
+      <h3>💰 Abonament — przewidywalny budżet</h3>
+      <p>Stała miesięczna opłata bez faktur za każdą wizytę technika. Łatwe planowanie kosztów IT.</p>
+    </div>
+    <div class="why-card">
+      <h3>📈 Doradztwo strategiczne IT</h3>
+      <p>Pomagamy planować infrastrukturę i wybierać sprzęt. IT rośnie uporządkowanie.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="contact" id="kontakt">
+  <p class="section-label">Kontakt</p>
+  <h2 style="font-family:'Raleway',sans-serif;font-size:2rem;font-weight:800;text-align:center;margin-bottom:0.5rem;">Umów bezpłatny audyt IT</h2>
+  <p style="text-align:center;color:#9ca3af;font-size:0.9rem;">Zaczniemy od rozmowy o Twojej firmie. Odpowiadamy w ciągu 24h w dni robocze.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Dane kontaktowe</h3>
+      
+      <div class="contact-row">
+        <div class="contact-row-icon">✉️</div>
+        <div class="contact-row-text"><strong>E-mail</strong><span>biuro@bayertech.pl</span></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-icon">📞</div>
+        <div class="contact-row-text"><strong>Telefon</strong><span>+48 123 456 789</span></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-icon">📍</div>
+        <div class="contact-row-text"><strong>Adres</strong><span>ul. Przykładowa 13, 00-001 Warszawa</span></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-icon">🕘</div>
+        <div class="contact-row-text"><strong>Godziny pracy</strong><span>Pn – Pt, 9:00 – 17:00</span></div>
+      </div>
+    </div>
+
+    
+    <form id="contactForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          
+          <div class="lbl">Imię *</div>
+          <input type="text" name="imie" placeholder="Jan">
+        </div>
+        <div class="form-group">
+          <div class="lbl">Nazwisko *</div>
+          <input type="text" name="nazwisko" placeholder="Kowalski">
+        </div>
+      </div>
+      
+      <div class="form-group has-error">
+        <div class="lbl">Adres e-mail *</div>
+        <input type="email" name="email" placeholder="jan@firma.pl" value="jan@firma">
+        <p class="error-msg">Podaj prawidłowy adres e-mail</p>
+      </div>
+      <div class="form-group has-success">
+        <div class="lbl">Telefon</div>
+        <input type="tel" name="telefon" value="+48 123 456 789">
+      </div>
+      <div class="form-group">
+        <div class="lbl">Usługa</div>
+        <select name="usluga">
+          <option value="">— Wybierz usługę —</option>
+          <option>Utrzymanie infrastruktury IT</option>
+          <option>Helpdesk i wsparcie</option>
+          <option>Bezpieczeństwo IT</option>
+          <option>Sieci i infrastruktura</option>
+          <option>Microsoft 365</option>
+          <option>Kopie zapasowe</option>
+          <option>Bezpłatny audyt IT</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <div class="lbl">Wiadomość</div>
+        <textarea name="wiadomosc" rows="3" placeholder="Opisz swoją sytuację..."></textarea>
+      </div>
+      
+      <button type="submit" class="form-submit">Wyślij wiadomość</button>
+      <p class="form-note">
+        Pola oznaczone * są wymagane. Twoje dane są bezpieczne.
+        <a href="#" class="inline-link">Polityka prywatności</a>.
+      </p>
+    </form>
+  </div>
+</section>
+
+
+<footer>
+  <a href="#" class="logo-foot">BAYERTECH</a>
+  <nav>
+    <ul>
+      
+      <li><a href="#" tabindex="4">Polityka prywatności</a></li>
+      <li><a href="#" tabindex="2">Regulamin</a></li>
+      <li><a href="#kontakt" tabindex="6">Kontakt</a></li>
+       <li><a href="#kontakt" class="nav-cta" tabindex="2">Napisz do nas</a></li>
+    </ul>
+  </nav>
+  <p>© 2026 BAYERTECH</p>
+</footer>
+
+
+<script>
+function toggleEdu() {
+  document.getElementById('eduContent').classList.toggle('open');
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  alert('Formularz wysłany!');
+}
+
+
+</script>
+
+
+<div id="popup-newsletter" style="
+  display:none; position:fixed; inset:0; z-index:5000;
+  background:rgba(0,0,0,0.55); align-items:center; justify-content:center;">
+  <div style="
+    background:white; border-radius:14px; padding:2rem 2rem 1.5rem;
+    max-width:400px; width:90%; position:relative;
+    border-top: 6px solid var(--hot-pink);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: bounce 0.4s ease;">
+    
+    <button onclick="closePopup('popup-newsletter')" style="
+      position:absolute; top:8px; right:10px;
+      background:none; border:none; font-size:11px;
+      color:#d1d5db; cursor:pointer; padding:2px 5px;">✕</button>
+    <div style="font-size:2rem; margin-bottom:0.5rem;">📧</div>
+    <h3 style="font-family:'Raleway',sans-serif; font-size:1.2rem; font-weight:800; margin-bottom:0.4rem;">Zapisz się do newslettera!</h3>
+    <p style="font-size:0.85rem; color:#6b7280; margin-bottom:1rem;">Otrzymuj porady IT, aktualności i oferty specjalne BayerTech prosto na skrzynkę.</p>
+    <input type="email" placeholder="twoj@email.pl" style="
+      width:100%; padding:0.6rem 0.85rem; border:1.5px solid #e5e7eb;
+      border-radius:8px; font-size:0.9rem; margin-bottom:0.75rem; outline:none;">
+    <button style="
+      width:100%; background:var(--hot-pink); color:white;
+      border:none; border-radius:8px; padding:0.7rem;
+      font-weight:700; font-size:0.95rem; cursor:pointer;
+      font-family:'Nunito',sans-serif;">Zapisz mnie!</button>
+    
+    <p style="text-align:center; margin-top:0.6rem;">
+      <a href="#" onclick="closePopup('popup-newsletter'); return false;"
+         style="font-size:0.7rem; color:#d1d5db; text-decoration:none;">
+        Nie, nie chcę darmowych porad IT
+      </a>
+    </p>
+  </div>
+</div>
+
+
+<div id="popup-offer" style="
+  display:none; position:fixed; inset:0; z-index:5000;
+  background:rgba(0,0,0,0.55); align-items:center; justify-content:center;">
+  <div style="
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+    border-radius:14px; padding:2rem; max-width:420px; width:90%;
+    position:relative; color:white;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    border: 3px solid var(--acid-yellow);">
+    <button onclick="closePopup('popup-offer')" style="
+      position:absolute; top:8px; right:10px;
+      background:none; border:none; font-size:11px;
+      color:rgba(255,255,255,0.3); cursor:pointer; padding:2px 5px;">✕</button>
+    
+    <div style="
+      background:var(--acid-yellow); color:#000; border-radius:8px;
+      padding:0.3rem 0.8rem; font-size:0.7rem; font-weight:800;
+      display:inline-block; margin-bottom:1rem; letter-spacing:0.05em;">
+      ⏱ OFERTA WYGASA ZA: <span id="countdown" style="font-family:monospace;">09:59</span>
+    </div>
+    <h3 style="font-family:'Raleway',sans-serif; font-size:1.3rem; font-weight:800; margin-bottom:0.5rem;">
+      Tylko dziś — bezpłatny audyt IT!
+    </h3>
+    <p style="font-size:0.85rem; color:rgba(255,255,255,0.8); margin-bottom:1.25rem;">
+      Umów się teraz i otrzymaj pełny raport infrastruktury <strong>bez żadnych kosztów</strong>. Zostało tylko <strong>3 miejsca</strong> w tym tygodniu.
+    </p>
+    <a href="#kontakt" onclick="closePopup('popup-offer')" style="
+      display:block; background:var(--acid-yellow); color:#000;
+      text-align:center; padding:0.75rem; border-radius:8px;
+      font-weight:800; text-decoration:none; font-size:0.95rem;">
+      Tak, chcę bezpłatny audyt →
+    </a>
+    <p style="text-align:center; margin-top:0.6rem;">
+      <a href="#" onclick="closePopup('popup-offer'); return false;"
+         style="font-size:0.7rem; color:rgba(255,255,255,0.25); text-decoration:none;">
+        Nie, wolę przepłacać za IT
+      </a>
+    </p>
+  </div>
+</div>
+
+
+<div id="popup-exit" style="
+  display:none; position:fixed; inset:0; z-index:5000;
+  background:rgba(0,0,0,0.55); align-items:center; justify-content:center;">
+  <div style="
+    background:white; border-radius:14px; padding:2rem; max-width:400px; width:90%;
+    position:relative; border-top:6px solid var(--electric-orange);
+    box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+    <button onclick="closePopup('popup-exit')" style="
+      position:absolute; top:8px; right:10px;
+      background:none; border:none; font-size:11px;
+      color:#d1d5db; cursor:pointer; padding:2px 5px;">✕</button>
+    <div style="font-size:2.5rem; margin-bottom:0.5rem;">😢</div>
+    <h3 style="font-family:'Raleway',sans-serif; font-size:1.15rem; font-weight:800; margin-bottom:0.4rem; color:var(--electric-orange);">
+      Hej, już wychodzisz?
+    </h3>
+    <p style="font-size:0.85rem; color:#6b7280; margin-bottom:1rem;">
+      Zanim odejdziesz — sprawdź, ile możesz zaoszczędzić na IT. Nasz kalkulator zajmie Ci 30 sekund.
+    </p>
+    <a href="#kontakt" onclick="closePopup('popup-exit')" style="
+      display:block; background:var(--electric-orange); color:white;
+      text-align:center; padding:0.7rem; border-radius:8px;
+      font-weight:700; text-decoration:none; font-size:0.9rem; margin-bottom:0.5rem;">
+      Zostań i sprawdź oszczędności
+    </a>
+    <a href="#" onclick="closePopup('popup-exit'); return false;" style="
+      display:block; text-align:center; font-size:0.72rem;
+      color:#d1d5db; text-decoration:none;">
+      Wychodzę i zostawiam pieniądze na stole
+    </a>
+  </div>
+</div>
+
+
+<div id="popup-push" style="
+  display:none; position:fixed; bottom:70px; right:16px; z-index:4999;
+  background:white; border-radius:12px; padding:1rem 1rem 0.75rem;
+  max-width:300px; box-shadow:0 8px 30px rgba(0,0,0,0.18);
+  border-left:4px solid var(--blue); animation:bounce 0.3s ease;">
+  <button onclick="closePopup('popup-push')" style="
+    position:absolute; top:6px; right:8px;
+    background:none; border:none; font-size:10px;
+    color:#d1d5db; cursor:pointer;">✕</button>
+  <div style="display:flex; gap:0.6rem; align-items:flex-start;">
+    <div style="font-size:1.5rem; flex-shrink:0;">🔔</div>
+    <div>
+      <p id="push-text" style="font-size:0.8rem; font-weight:700; color:var(--text); margin-bottom:0.2rem;"></p>
+      <p style="font-size:0.72rem; color:#9ca3af;">bayertech.pl • teraz</p>
+    </div>
+  </div>
+</div>
+
+
+<div id="popup-chat" style="
+  display:none; position:fixed; bottom:70px; left:16px; z-index:4999;
+  background:var(--blue-dark); color:white; border-radius:14px;
+  padding:1rem 1.25rem; max-width:280px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.25);">
+  <button onclick="closePopup('popup-chat')" style="
+    position:absolute; top:6px; right:8px;
+    background:none; border:none; font-size:10px;
+    color:rgba(255,255,255,0.35); cursor:pointer;">✕</button>
+  <div style="display:flex; gap:0.5rem; align-items:center; margin-bottom:0.5rem;">
+    <div style="
+      width:32px; height:32px; border-radius:50%;
+      background:var(--blue); display:flex; align-items:center;
+      justify-content:center; font-size:1rem; flex-shrink:0;">👨‍💻</div>
+    <div>
+      <p style="font-size:0.75rem; font-weight:700;">Marek z BAYERTECH</p>
+      <p style="font-size:0.65rem; color:rgba(255,255,255,0.5);">Konsultant IT • online</p>
+    </div>
+  </div>
+  <p style="font-size:0.82rem; color:rgba(255,255,255,0.9); margin-bottom:0.75rem;">
+    Cześć! 👋 Widzę, że przeglądasz naszą ofertę. Mogę pomóc dobrać odpowiednie usługi dla Twojej firmy?
+  </p>
+  <a href="#kontakt" onclick="closePopup('popup-chat')" style="
+    display:block; background:var(--acid-yellow); color:#000;
+    text-align:center; padding:0.5rem; border-radius:8px;
+    font-weight:700; text-decoration:none; font-size:0.8rem;">
+    Tak, porozmawiajmy!
+  </a>
+</div>
+
+<style>
+  #popup-newsletter, #popup-offer, #popup-exit {
+    display: none;
+  }
+  .popup-visible {
+    display: flex !important;
+  }
+  .popup-corner-visible {
+    display: block !important;
+  }
+</style>
+
+<script>
+
+
+function showPopup(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (id === 'popup-push' || id === 'popup-chat') {
+    el.classList.add('popup-corner-visible');
+    el.style.display = 'block';
+  } else {
+    el.style.display = 'flex';
+  }
+}
+
+function closePopup(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = 'none';
+}
+
+
+setTimeout(() => showPopup('popup-newsletter'), 4000);
+
+
+setTimeout(() => showPopup('popup-offer'), 15000);
+
+
+setTimeout(() => showPopup('popup-chat'), 25000);
+
+
+const pushMessages = [
+  { title: '🔥 Jan K. właśnie umówił audyt IT', sub: 'Dołącz do 150+ zadowolonych firm' },
+  { title: '⚡ Nowa firma z Warszawy oszczędza 40%', sub: 'Dowiedz się jak' },
+  { title: '🛡️ Uwaga: 3 nowe zagrożenia ransomware', sub: 'Sprawdź czy Twoja firma jest bezpieczna' },
+  { title: '📞 Marek czeka na Twój telefon', sub: 'Bezpłatna konsultacja — dziś' },
+  { title: '⏰ Zostały 2 wolne terminy w tym tygodniu', sub: 'Umów audyt zanim skończą się miejsca' },
+];
+let pushIdx = 0;
+
+function showPushNotification() {
+  const msg = pushMessages[pushIdx % pushMessages.length];
+  pushIdx++;
+  const el = document.getElementById('popup-push');
+  document.getElementById('push-text').textContent = msg.title;
+  showPopup('popup-push');
+  setTimeout(() => closePopup('popup-push'), 5000);
+}
+
+setTimeout(() => {
+  showPushNotification();
+  setInterval(showPushNotification, 40000);
+}, 8000);
+
+
+let exitShown = false;
+document.addEventListener('mousemove', function(e) {
+  if (!exitShown && e.clientY < 60) {
+    exitShown = true;
+    showPopup('popup-exit');
+  }
+});
+
+
+let countdownSec = 599;
+setInterval(() => {
+  if (countdownSec <= 0) { countdownSec = 599; return; }
+  countdownSec--;
+  const el = document.getElementById('countdown');
+  if (el) {
+    const m = Math.floor(countdownSec / 60).toString().padStart(2, '0');
+    const s = (countdownSec % 60).toString().padStart(2, '0');
+    el.textContent = m + ':' + s;
+  }
+}, 1000);
+</script>
+
+<script>
+(function() {
+  var ctx = null;
+  var started = false;
+
+  function startAngrySound() {
+    if (started) return;
+    started = true;
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+      var frequencies = [220, 233, 311, 370, 415, 466, 523, 554];
+      frequencies.forEach(function(freq, i) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        var lfo = ctx.createOscillator();
+        var lfoGain = ctx.createGain();
+        lfo.frequency.value = 6 + i * 1.3;
+        lfoGain.gain.value = freq * 0.08;
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+        osc.type = (i % 2 === 0) ? 'sawtooth' : 'square';
+        osc.frequency.value = freq;
+        gain.gain.value = 0.03;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        lfo.start();
+        osc.start();
+      });
+
+      var bufferSize = Math.floor(ctx.sampleRate * 0.5);
+      var noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      var data = noiseBuffer.getChannelData(0);
+      for (var i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+      var noiseSource = ctx.createBufferSource();
+      noiseSource.buffer = noiseBuffer;
+      noiseSource.loop = true;
+      var noiseFilter = ctx.createBiquadFilter();
+      noiseFilter.type = 'bandpass';
+      noiseFilter.frequency.value = 800;
+      noiseFilter.Q.value = 0.5;
+      var noiseGain = ctx.createGain();
+      noiseGain.gain.value = 0.015;
+      noiseSource.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(ctx.destination);
+      noiseSource.start();
+    } catch(e) {}
+  }
+
+  document.addEventListener('click', startAngrySound, { once: true });
+  document.addEventListener('keydown', startAngrySound, { once: true });
+  document.addEventListener('scroll', startAngrySound, { once: true });
+  document.addEventListener('touchstart', startAngrySound, { once: true });
+})();
+</script>
+</body>
+</html>
